@@ -1,105 +1,23 @@
+* {
+  box-sizing: border-box;
+}
+
 h1 {
   text-align: center;
+  margin: 32px 16px 16px;
 }
 
 body {
   background-color: #f5f5f5d6;
 }
 
-#All:checked ~ .gallery .card {
-  display: grid;
-}
-
-#Landscape:checked ~ div label[for="Landscape"] {
-  background-color: rgb(105, 105, 212);
-}
-
-#All:checked ~ div label[for="All"] {
-  background-color: rgb(105, 105, 212);
-}
-
-#Portrait:checked ~ div label[for="Portrait"] {
-  background-color: rgb(105, 105, 212);
-}
-
-#Architecture:checked ~ div label[for="Architecture"] {
-  background-color: rgb(105, 105, 212);
-}
-
-#Landscape:checked ~ .gallery #Architecture {
-  /* display: block; */
-  display: none;
-}
-
-#Landscape:checked ~ .gallery #Portrait {
-  display: none;
-}
-
-#Portrait:checked ~ .gallery #Landscape {
-  display: none;
-}
-
-#Portrait:checked ~ .gallery #Architecture {
-  display: none;
-}
-
-#Architecture:checked ~ .gallery #Landscape {
-  display: none;
-}
-
-#Architecture:checked ~ .gallery #Portrait {
-  display: none;
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  padding: 40px;
-  justify-content: center;
-}
-
-.card {
-  display: grid;
-  grid-template-rows: auto auto auto;
-  overflow: hidden;
-  border-radius: 8px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  background-color: white;
-  transition:
-    transform 0.5s ease,
-    box-shadow 0.3s ease;
-
-  position:relative;
-}
-
-.overlay {
-    position: absolute;
-    bottom: 0;
-    left:0;
-    width: 100%;
-    background-color: rgba(0, 0, 0, 0.4);
-    opacity:0;
-    transition: opacity 0.3s ease;
-
-}
-
-.card:hover .overlay {
-    opacity:1;
-}
-
-.card:hover {
-  transform: translateY(-14px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-  color: white;
-  padding: 10px;
-}
-
+/* FILTER BUTTONS */
 .filterButtons {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
   justify-content: center;
-  margin-bottom: 10px;
+  margin: 0 16px 10px;
 }
 
 .filterButtons label {
@@ -107,30 +25,105 @@ body {
   border-radius: 20px;
   cursor: pointer;
   border: 2px solid #000;
+  transition: background-color 0.2s ease;
 }
 
-/* Mobile */
-@media (max-width: 480px) {
-  .gallery {
-    grid-template-columns: repeat(1, 300px);
-  }
+#All:checked ~ div label[for="All"],
+#Landscape:checked ~ div label[for="Landscape"],
+#Portrait:checked ~ div label[for="Portrait"],
+#Architecture:checked ~ div label[for="Architecture"] {
+  background-color: rgb(105, 105, 212);
+  border-color: rgb(105, 105, 212);
+  color: #fff;
 }
 
-/* Tablet */
-@media (min-width: 481px) and (max-width: 768px) {
-  .gallery {
-    grid-template-columns: repeat(2, 300px);
-  }
+/* FILTERING: show only the cards that match the chosen button */
+#Landscape:checked ~ .gallery .card:not(.landscape),
+#Portrait:checked ~ .gallery .card:not(.portrait),
+#Architecture:checked ~ .gallery .card:not(.architecture) {
+  display: none;
 }
 
-/* Desktop */
-@media (min-width: 769px) {
-  .gallery {
-    grid-template-columns: repeat(4, 300px);
-  }
+/* GALLERY GRID: columns adjust to the screen by themselves */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 24px 40px 48px;
+}
+
+.card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  background-color: white;
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-14px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card h5 {
+  margin: 0;
+  padding: 14px 16px;
+  font-size: 16px;
+}
+
+/* IMAGE AND CAPTION */
+.imageCard {
+  position: relative;
 }
 
 img {
+  display: block;
   width: 100%;
   height: 320px;
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 12px 14px;
+  background-color: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.overlay p {
+  margin: 0;
+}
+
+.card:hover .overlay {
+  opacity: 1;
+}
+
+/* Touch screens have no hover, so always show the caption */
+@media (hover: none) {
+  .overlay {
+    opacity: 1;
+  }
+}
+
+/* SMALL SCREENS */
+@media (max-width: 480px) {
+  .gallery {
+    padding: 16px;
+  }
+
+  .filterButtons label {
+    padding: 6px 14px;
+  }
 }
